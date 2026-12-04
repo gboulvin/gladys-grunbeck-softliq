@@ -12,6 +12,14 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Grünbeck softliQ integration, created from the Gladys JavaScript template.
+- Grünbeck softliQ integration: sign in with the Grünbeck cloud account, one device per softener (salt autonomy, remaining capacity, soft water counter, regeneration count and state).
+- Scene triggers: regeneration started, regeneration finished, salt running low.
+- Scene actions: refresh the softeners, start a regeneration.
+- Dashboard widget "Water softener".
+- Descriptions, manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The demo devices, weather provider and example scene entries of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-grunbeck-softliq/commits/main

@@ -4,176 +4,348 @@
   "name": "Grünbeck softliQ",
   "description": {
     "en": "Grünbeck softliQ water softeners via the cloud: salt level, consumption, regeneration",
-    "fr": "Intégration Grünbeck softliQ pour Gladys Assistant.",
-    "de": "Grünbeck softliQ-Integration für Gladys Assistant.",
-    "es": "Integración de Grünbeck softliQ para Gladys Assistant."
+    "fr": "Adoucisseurs Grünbeck softliQ via le cloud : sel, consommation, régénération",
+    "de": "Grünbeck softliQ über die Cloud: Salzstand, Verbrauch, Regeneration",
+    "es": "Descalcificadores Grünbeck softliQ vía nube: sal, consumo, regeneración"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-grunbeck-softliq:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-grunbeck-softliq/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Sign in with the account of the Grünbeck softliQ app. Your softeners are found automatically.",
+        "fr": "Connectez-vous avec le compte de l'application Grünbeck softliQ. Vos adoucisseurs sont trouvés automatiquement.",
+        "de": "Melden Sie sich mit dem Konto der Grünbeck-softliQ-App an. Ihre Enthärtungsanlagen werden automatisch gefunden.",
+        "es": "Inicie sesión con la cuenta de la aplicación Grünbeck softliQ. Sus descalcificadores se encuentran automáticamente."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.gruenbeck.com",
+          "label": {
+            "en": "Grünbeck website",
+            "fr": "Site Grünbeck",
+            "de": "Grünbeck-Website",
+            "es": "Sitio de Grünbeck"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Grünbeck account.",
+        "fr": "E-mail de votre compte Grünbeck.",
+        "de": "E-Mail Ihres Grünbeck-Kontos.",
+        "es": "Correo de su cuenta Grünbeck."
+      },
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "sie@beispiel.de",
+        "es": "usted@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Grünbeck account.",
+        "fr": "Mot de passe de votre compte Grünbeck.",
+        "de": "Passwort Ihres Grünbeck-Kontos.",
+        "es": "Contraseña de su cuenta Grünbeck."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "salt_alert_days",
+      "type": "number",
+      "label": {
+        "en": "Low salt alert (days)",
+        "fr": "Alerte sel bas (jours)",
+        "de": "Salzwarnung (Tage)",
+        "es": "Alerta de sal baja (días)"
+      },
+      "description": {
+        "en": "The \"Salt running low\" trigger fires when the autonomy falls to this many days.",
+        "fr": "Le déclencheur « Sel bientôt épuisé » part quand l'autonomie descend à ce nombre de jours.",
+        "de": "Der Auslöser „Salz wird knapp“ feuert, wenn die Reichweite auf diese Tage sinkt.",
+        "es": "El disparador «Sal casi agotada» se activa cuando la autonomía baja a estos días."
+      },
+      "required": false,
+      "default": 14,
+      "min": 1,
+      "max": 365
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "regeneration_started",
+      "label": {
+        "en": "Regeneration started",
+        "fr": "Régénération démarrée",
+        "de": "Regeneration gestartet",
+        "es": "Regeneración iniciada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A softener started a regeneration.",
+        "fr": "Un adoucisseur a démarré une régénération.",
+        "de": "Eine Enthärtungsanlage hat eine Regeneration gestartet.",
+        "es": "Un descalcificador inició una regeneración."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "key": "regeneration_count",
+          "type": "number",
+          "label": {
+            "en": "Regenerations so far",
+            "fr": "Régénérations à ce jour",
+            "de": "Regenerationen bisher",
+            "es": "Regeneraciones hasta ahora"
+          }
+        }
+      ]
+    },
+    {
+      "key": "regeneration_finished",
+      "label": {
+        "en": "Regeneration finished",
+        "fr": "Régénération terminée",
+        "de": "Regeneration beendet",
+        "es": "Regeneración terminada"
+      },
+      "description": {
+        "en": "A softener finished a regeneration.",
+        "fr": "Un adoucisseur a terminé une régénération.",
+        "de": "Eine Enthärtungsanlage hat eine Regeneration beendet.",
+        "es": "Un descalcificador terminó una regeneración."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "regeneration_count",
+          "type": "number",
+          "label": {
+            "en": "Regenerations so far",
+            "fr": "Régénérations à ce jour",
+            "de": "Regenerationen bisher",
+            "es": "Regeneraciones hasta ahora"
+          }
+        }
+      ]
+    },
+    {
+      "key": "salt_low",
+      "label": {
+        "en": "Salt running low",
+        "fr": "Sel bientôt épuisé",
+        "de": "Salz wird knapp",
+        "es": "Sal casi agotada"
+      },
+      "description": {
+        "en": "The salt autonomy fell under the alert threshold.",
+        "fr": "L'autonomie en sel est passée sous le seuil d'alerte.",
+        "de": "Die Salzreichweite ist unter die Warnschwelle gefallen.",
+        "es": "La autonomía de sal bajó del umbral de alerta."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "salt_range_days",
+          "type": "number",
+          "label": {
+            "en": "Days of salt left",
+            "fr": "Jours de sel restants",
+            "de": "Verbleibende Salztage",
+            "es": "Días de sal restantes"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh",
+      "label": {
+        "en": "Refresh the softeners",
+        "fr": "Actualiser les adoucisseurs",
+        "de": "Enthärtungsanlagen aktualisieren",
+        "es": "Actualizar los descalcificadores"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the values from the cloud now.",
+        "fr": "Lit les valeurs du cloud maintenant.",
+        "de": "Liest die Werte jetzt aus der Cloud.",
+        "es": "Lee los valores de la nube ahora."
+      },
+      "timeout_seconds": 60,
+      "outputs": [
+        {
+          "key": "refreshed",
+          "type": "number",
+          "label": {
+            "en": "Softeners read",
+            "fr": "Adoucisseurs lus",
+            "de": "Gelesene Anlagen",
+            "es": "Descalcificadores leídos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "start_regeneration",
+      "label": {
+        "en": "Start a regeneration",
+        "fr": "Lancer une régénération",
+        "de": "Regeneration starten",
+        "es": "Iniciar una regeneración"
+      },
+      "description": {
+        "en": "Ask a softener to regenerate now.",
+        "fr": "Demande à un adoucisseur de se régénérer maintenant.",
+        "de": "Fordert eine Enthärtungsanlage zur sofortigen Regeneration auf.",
+        "es": "Pide a un descalcificador que se regenere ahora."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Softener",
+            "fr": "Adoucisseur",
+            "de": "Enthärtungsanlage",
+            "es": "Descalcificador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "started",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Regeneration requested",
+            "fr": "Régénération demandée",
+            "de": "Regeneration angefordert",
+            "es": "Regeneración solicitada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "softener_status",
+      "label": {
+        "en": "Water softener",
+        "fr": "Adoucisseur",
+        "de": "Enthärtungsanlage",
+        "es": "Descalcificador"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Salt autonomy, remaining capacity and regeneration state.",
+        "fr": "Autonomie en sel, capacité restante et état de la régénération.",
+        "de": "Salzreichweite, Restkapazität und Regenerationsstatus.",
+        "es": "Autonomía de sal, capacidad restante y estado de la regeneración."
+      },
+      "icon": "droplet",
+      "action_timeout_seconds": 60
     }
   ]
 }
