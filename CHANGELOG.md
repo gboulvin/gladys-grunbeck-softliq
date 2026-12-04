@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - Grünbeck softliQ integration: sign in with the Grünbeck cloud account, one device per softener (salt autonomy, remaining capacity, soft water counter, regeneration count and state).
@@ -22,4 +24,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and example scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-grunbeck-softliq/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-grunbeck-softliq/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-grunbeck-softliq/releases/tag/v1.1.0
