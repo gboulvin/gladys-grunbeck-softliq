@@ -71,3 +71,13 @@ test('a sign-in flow without redirect code fails clearly', async () => {
   const client = createCloudClient({ fetch: fetchImpl, email: 'a@b.de', password: 'pw' });
   await assert.rejects(() => client.login(), /authorization code/);
 });
+
+test('every request carries a deadline, so a silent cloud cannot block the integration', async () => {
+  const log = [];
+  const client = createCloudClient({ fetch: scriptedFetch(log), email: 'a@b.de', password: 'pw' });
+  await client.listDevices();
+  assert.ok(log.length >= 5, 'sign-in flow, token and API calls');
+  for (const call of log) {
+    assert.ok(call.options.signal instanceof AbortSignal, `${call.url} has no signal`);
+  }
+});
