@@ -33,6 +33,10 @@ export const PARAMETER = {
   REGENERATION_STATUS: 'mregstatus',
 };
 
+// Deadline of every request: `fetch` alone waits up to 5 minutes for a silent
+// server.
+export const REQUEST_TIMEOUT_MS = 15_000;
+
 export class CloudError extends Error {
   constructor(message, status) {
     super(message);
@@ -70,8 +74,11 @@ function pick(html, name) {
 export function createCloudClient({ fetch: fetchImpl = fetch, email, password }) {
   let tokens = null; // { accessToken, refreshToken, expiresAt }
 
+  const send = (url, options = {}) =>
+    fetchImpl(url, { ...options, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
+
   async function requestToken(body) {
-    const response = await fetchImpl(`${CLOUD.authBase}/oauth2/v2.0/token?p=${CLOUD.policy}`, {
+    const response = await send(`${CLOUD.authBase}/oauth2/v2.0/token?p=${CLOUD.policy}`, {
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ client_id: CLOUD.clientId, scope: CLOUD.scope, ...body }),
@@ -102,7 +109,7 @@ export function createCloudClient({ fetch: fetchImpl = fetch, email, password })
       code_challenge_method: 'S256',
     });
 
-    const page = await fetchImpl(`${CLOUD.authBase}/oauth2/v2.0/authorize?${authorize}`, {
+    const page = await send(`${CLOUD.authBase}/oauth2/v2.0/authorize?${authorize}`, {
       redirect: 'manual',
     });
     collectCookies(jar, page);
@@ -110,7 +117,7 @@ export function createCloudClient({ fetch: fetchImpl = fetch, email, password })
     const csrf = pick(html, 'csrf');
     const tx = pick(html, 'transId');
 
-    const submit = await fetchImpl(`${CLOUD.authBase}/SelfAsserted?tx=${tx}&p=${CLOUD.policy}`, {
+    const submit = await send(`${CLOUD.authBase}/SelfAsserted?tx=${tx}&p=${CLOUD.policy}`, {
       method: 'POST',
       redirect: 'manual',
       headers: {
@@ -125,7 +132,7 @@ export function createCloudClient({ fetch: fetchImpl = fetch, email, password })
       throw new CloudError(`Sign-in refused (${submit.status})`, submit.status);
     }
 
-    const confirmed = await fetchImpl(
+    const confirmed = await send(
       `${CLOUD.authBase}/api/CombinedSigninAndSignup/confirmed?csrf_token=${csrf}&tx=${tx}&p=${CLOUD.policy}`,
       { redirect: 'manual', headers: { cookie: cookieHeader(jar) } },
     );
@@ -162,7 +169,7 @@ export function createCloudClient({ fetch: fetchImpl = fetch, email, password })
 
   async function api(path, options = {}) {
     await ensureToken();
-    const response = await fetchImpl(`${CLOUD.apiBase}${path}`, {
+    const response = await send(`${CLOUD.apiBase}${path}`, {
       ...options,
       headers: { authorization: `Bearer ${tokens.accessToken}`, ...options.headers },
     });
