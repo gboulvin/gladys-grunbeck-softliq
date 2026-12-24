@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 
 - A Grünbeck server that never answers no longer blocks the integration for up to five minutes: every request now gives up after 15 seconds.
@@ -28,5 +30,6 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather provider and example scene entries of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-grunbeck-softliq/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/gboulvin/gladys-grunbeck-softliq/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/gboulvin/gladys-grunbeck-softliq/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/gboulvin/gladys-grunbeck-softliq/releases/tag/v1.1.0
